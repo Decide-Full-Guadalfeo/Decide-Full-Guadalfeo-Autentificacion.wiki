@@ -13,7 +13,7 @@ Nombre de usuario por convención en postgres
 ```
 psql -c "create user decide with password 'decide'"
 
-psql -c "create databse decidedb with owner decide"
+psql -c "create database decidedb with owner decide"
 ```
 
 ***
@@ -36,11 +36,25 @@ psql -c "create databse decidedb with owner decide"
 
 ### Comandos útiles:
 
-**Si quieres borrar un superusuario, desde el entorno virtual:**
+**Si quieres ver un listado de las bases de datos en postgres**
 
-```shell
-python ./manage.py shell
-```
+`psql -c "select datname from pg_database";`
+
+**Si quieres ver un listado de los usuario en postgres**
+
+`psql -c "select usename from pg_catalog.pg_user";`
+
+**Si quieres borrar un usuario en postgres:**
+
+`psql -c "drop user NombreDeUsuario"`
+
+**Si quieres borrar una base de datos en postgres:**
+
+`psql -c "drop database NombreDeBaseDeDatos"`
+
+**Si quieres borrar un superusuario:**
+
+`python ./manage.py shell`
 
 ```python
 
@@ -48,4 +62,3 @@ python ./manage.py shell
 
 >> User.objects.get(username=NombreDeUsuarioABorrar , is_superuser=True).delete()
 ```
-
