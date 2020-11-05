@@ -1,3 +1,4 @@
 [Acta Fundacional](PDF/ActaFundacional.pdf "Acta Fundacional")
 
-<video src="PrácticasYPropuestas.mp4" width="320" height="200" controls preload></video>
+
+[Prácticas y propuestas](Video/PrácticasYPropuestas.mp4 "Practica Y Propuestas")
