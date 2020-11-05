@@ -30,17 +30,23 @@
 
 * Asistentes: X, Y, Z y W
 * Acuerdos tomados:
-    * Acuerdo 202X-01-01: redacción del acuerdo
-    * ...
-    * Acuerdo 202X-ID-NN: redacción del acuerdo
+* Acuerdo 202X-ID-01: redacción del acuerdo
+* ...
+* Acuerdo 202X-ID-NN: redacción del acuerdo
+***
+### ACTA 2020-01:
+
+* Asistentes: Jaime Alonso Diez, Alejandro Fuentes Gómez, Miguel Ángel Moreno Olmo, Víctor Muñoz Ramírez, Carlos Pardo Pastor y Enrique Reina Gutiérrez
+* Acuerdos tomados:
+    * Acuerdo 2020-01-01: Elección del subsistema. El equipo de trabajo se reúne con el objetivo de elegir uno de los subsistemas disponibles en el proyecto. El equipo aborda cada una de las posibilidades aportando aspectos positivos y negativos. Tras un proceso de debate y valoración exhaustiva, el equipo decide elegir el subsistema de autentificación. 
+    * Acuerdo 2020-01-02: Elección de roles. El equipo de trabajo se reúne para asignar los roles a cada miembro del equipo. Tras un proceso de debate, se asignan a cada miembro del equipo un rol. Se puede visualizar la decisión en el documento "Acta fundacional".
 
 ***
-### ACTA 202X-ID:
+### ACTA 2020-02:
 
-* Asistentes: X, Y, Z y W
+* Asistentes: Jaime Alonso Diez, Alejandro Fuentes Gómez, Miguel Ángel Moreno Olmo, Víctor Muñoz Ramírez, Carlos Pardo Pastor y Enrique Reina Gutiérrez
 * Acuerdos tomados:
-    * Acuerdo 202X-01-01: redacción del acuerdo
-    * ...
-    * Acuerdo 202X-ID-NN: redacción del acuerdo
+    * Acuerdo 2020-02-01: Composición del subsistema de autentificación. El equipo de trabajo se reúne con el objetivo de definir detalladamente el contenido que debe poseer el subsistema. En primer lugar, el equipo elabora una lista con todas las ideas presentes. A continuación, se realiza un proceso de elección de las ideas presentes. Finalmente, se elabora un documento (Propuestas de incremento) donde se recoge todas las decisiones tomadas en base al contenido del subsistema.
+    
 
 
