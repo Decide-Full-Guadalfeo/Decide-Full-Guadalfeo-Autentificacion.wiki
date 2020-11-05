@@ -34,4 +34,13 @@
     * ...
     * Acuerdo 202X-ID-NN: redacción del acuerdo
 
+***
+### ACTA 202X-ID:
+
+* Asistentes: X, Y, Z y W
+* Acuerdos tomados:
+    * Acuerdo 202X-01-01: redacción del acuerdo
+    * ...
+    * Acuerdo 202X-ID-NN: redacción del acuerdo
+
 
