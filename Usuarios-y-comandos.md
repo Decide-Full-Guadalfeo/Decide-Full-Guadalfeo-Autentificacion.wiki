@@ -4,7 +4,7 @@ Nombre de usuario por convención en postgres
 
 **Usuario**: decide
 
-**Password**: decide
+**Password**: complexpassword
 
 **Database**: decidedb
 
