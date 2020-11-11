@@ -11,7 +11,7 @@ Nombre de usuario por convención en postgres
 **Comandos**:
 
 ```
-psql -c "create user decide with password 'decide'"
+psql -c "create user decide with password 'complexpassword'"
 
 psql -c "create database decidedb with owner decide"
 ```
