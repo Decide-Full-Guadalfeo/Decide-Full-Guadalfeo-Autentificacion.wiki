@@ -1,4 +1,4 @@
-## Resumen Ejecutivo
+# Resumen Ejecutivo
 
 ## Indicadores del proyecto
 
