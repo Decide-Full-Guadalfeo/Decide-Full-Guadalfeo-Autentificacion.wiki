@@ -223,20 +223,28 @@ Nuestro subproyecto se inspira en la metodología de trabajo GitFlow con una ser
 ##### Ramas de funcionalidad
 El trabajo ha sido organizado en tareas asignadas a parejas de desarrollo, de modo que cada vez que se proceda a implementar una nueva funcionalidad es necesaria la creación de una nueva rama a partir de la última versión de _develop_ con la siguiente nomenclatura: _taskXX_NombreDeLaFuncionalidad_.<br/>En esta rama podremos implementar los cambios que sean necesarios. Una vez la funcionalidad ha sido completada y probada adecuadamente por la pareja se considerará completada y será mergeada a _develop_.
 
+[Ejemplo de rama de funcionalidad](https://github.com/Decide-Full-Guadalfeo/Decide-Full-Guadalfeo-Autentificacion/tree/task06_LoginGithub)
+
 ##### Ramas de pruebas
 Para la implementación de las pruebas se ha decidido implementar toda la funcionalidad en primer lugar, tras lo cual, identificar todas las pruebas que son necesarias; tanto unitarias, como de modelo, de APIs, de navegación y de carga.
 <br/>Una vez estas son identificadas se reparten entre todos los miembros del equipo de manera que se realizaran una cantidad coherente de tests con respecto a la cantidad de funcionalidad implementada por cada miembro.
 <br/>De esta manera, se creará una rama de pruebas a partir de la última versión de la rama _develop_ cada vez que se vayan a implementar tests siguiendo la nomenclatura: _test_título_. El título corresponderá al UVUS del miembro del equipo que desarrolla los tests o bien el nombre de la funcionalidad o tipo de test que se implemente.
 <br/>Una vez que todos los tests asignados a dicha rama son completados, esta se mergeará a la rama _develop_.
 
+[Ejemplo de rama de pruebas](https://github.com/Decide-Full-Guadalfeo/Decide-Full-Guadalfeo-Autentificacion/tree/test_vicmunram)
+
 ##### Ramas de despliegue
 Para el despliegue de la aplicación se ha creado una rama con el nombre _deploy_ la cual contendrá la versión en producción del proyecto con la configuración necesaria para poder ser desplegada en Heroku.
 <br/> En esta rama se realizarán todos los cambios realizados con el despliegue del proyecto, los cuales serán mergeados a _develop_ y _master_.
+
+[Rama de despliegue](https://github.com/Decide-Full-Guadalfeo/Decide-Full-Guadalfeo-Autentificacion/tree/deploy)
 
 ##### Ramas de correciones
 Para la subsanación de errores encontraremos dos situaciones posibles:
 * Errores no críticos: Cuando los errores no requieran ser incorporados de inmediato a la versión en producción se reutilizarán en la medida de lo posible las ramas con la funcionalidad en la que se encontró el fallo. En caso de implicar a varias ramas se creará una nueva a partir de _develop_ siguiendo la siguiente nomenclatura: _fix_Titulo_.
 * Errores críticos: Cuando los errores requieran ser incorporados de inmediato a la versión en producción se creará una nueva rama a partir de _master_ ya que ahí podemos encontrar la versión en producción. Una vez se hayan aplicado todos los cambios para subsanar el fallo encontrado, dicha rama se mergeará a _develop_, _master_ y _deploy_.
+
+[Ejemplo de rama de correcciones](https://github.com/Decide-Full-Guadalfeo/Decide-Full-Guadalfeo-Autentificacion/tree/task_Candidaturas)
 
 ### Commits
 Los commits se realizarán siempre que hayamos realizado un avance sustancial en alguna de las ramas secundarias, de modo que se puedan detectar mejor los posibles errores cometidos y quedé un registro de todos los cambios que se han realizado. Esto implica que se debe evitar en la medida de lo posible realizar commits de funcionalidades completas o de cambios leves a menos que sean requeridos de forma urgente.
@@ -246,12 +254,14 @@ Los commits se realizarán siempre que hayamos realizado un avance sustancial en
 > TITULO<br/>Descripción. Realizado por la pareja: UVUS de los miembros.
 
 <br/>
+
 [Ejemplo de commit de una pareja](https://github.com/Decide-Full-Guadalfeo/Decide-Full-Guadalfeo-Autentificacion/commit/7b927af0aba0e798890f574c7fd260ce37f25e77)
 
 <br/>**Commit individual**
 > TITULO<br/>Descripción.(Obligatorio) Realizado por: UVUS del miembro.(Opcional)
 
 <br/>
+
 [Ejemplo de commit individual](https://github.com/Decide-Full-Guadalfeo/Decide-Full-Guadalfeo-Autentificacion/commit/991127475352bcdef1d4ce42bb42109102e77f0f)
 
 <br/>
