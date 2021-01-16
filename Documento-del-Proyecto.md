@@ -29,7 +29,10 @@
 * **Incremento:** principal incremento funcional del que se ha hecho cargo el miembro del proyecto
 
 ### Tablas de Indicadores
-#### Indicadores sin procesar					
+
+Para contabilizar correctamente el desempeño de cada miembro no es suficiente una tabla individual, ya que se ha realizado una implementación por parejas de modo que buena parte del trabajo es compartido. Por ello, se incluye una tabla individual, otra por parejas, y otra en la que se han procesado esos datos reflejando la realidad del proyecto.
+
+#### Indicadores individuales sin procesar					
 
 | Miembro del Equipo        | Horas | Commits | LoC | Test | Issues | Incremento |
 |:--------------------------|:------|:--------|:----|:-----|:-------|:-----------|
@@ -48,7 +51,7 @@
 | Pareja 2      |   158   | 19621 |  42  |
 | **TOTAL**     |   196   | 20087 |  66  |
 
-#### Indicadores tras procesado				
+#### Indicadores individuales tras procesado				
 
 | Miembro del Equipo        | Horas | Commits | LoC | Test | Issues | Incremento |
 |:--------------------------|:------|:--------|:----|:-----|:-------|:-----------|
