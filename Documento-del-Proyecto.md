@@ -205,7 +205,14 @@ Estas pasan por las siguientes etapas:
 ### Plantilla
 La plantilla utilizada para las incidencias se encuentra en el repositorio de Drive del proyecto: [Plantilla](https://docs.google.com/document/d/1Zk0EZuxoqgN3cozPhwKiPMpyD7n9paU6GFtWFdwYyVA/edit?usp=sharing)
 
-### Ejemplos de incidencias (TODO)
+### Ejemplos de incidencias
+#### Incidencia interna
+[Issue en GitHub](https://github.com/Decide-Full-Guadalfeo/Decide-Full-Guadalfeo-Autentificacion/issues/59)
+[Informe de Incidencia](https://docs.google.com/document/d/1OkYNTmaMS1iw1SdqeQUsQi29m44sVbbDycZF-5kmQkg/edit?usp=sharing)
+
+#### Incidencia externa recibida
+[Issue en GitHub](https://github.com/Decide-Full-Guadalfeo/Decide-Full-Guadalfeo-Autentificacion/issues/58)
+[Informe de Incidencia](https://docs.google.com/document/d/1BZxKIKbV-WB8jgyLpGy43VnzoqRzo-crSsh23SDjjAg/edit?usp=sharing)
 
 ## Gestión del código fuente
 ### Gestión del proyecto general
