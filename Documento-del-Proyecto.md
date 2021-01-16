@@ -208,6 +208,39 @@ La plantilla utilizada para las incidencias se encuentra en el repositorio de Dr
 ### Ejemplos de incidencias (TODO)
 
 ## Gestión del código fuente
+### Gestión del proyecto general
+Al tratarse de un proyecto formado por cuatro subequipos coordinándose se ha optado por crear una organización en GitHub con un repositorio general más un repositorio individual por cada subequipo. En este repositorio general existe una rama para cada subsistema en la cual deberán subir los incrementos de su proyecto.
+De esta manera, cada subsistema puede trabajar en sus incrementos de forma independiente al resto, además de respondiendo a las peticiones recibidas en las reuniones de representantes o a través de los medios de comunicación definidos.<br/>
+Antes de la entrega del M3 todos los equipos deberán tener en sus respectivas ramas sus incrementos, de modo que sea posible realizar una reunión en la que se terminen de integrar los distintos subsistemas y tener margen suficiente para la subsanación de problemas.
+
+### Gestión del subproyecto
+#### Ramas principales
+Nuestro subproyecto se inspira en la metodología de trabajo GitFlow con una serie de adaptaciones en cuanto a nomenclatura. De esta manera, encontraremos dos ramas principales:
+* **Master:** En esta rama se encontrará la versión del proyecto en producción, de manera que toda funcionalidad presente en ella estará completada y habrá sido testeada adecuadamente.
+* **Develop:** En esta rama se encontrará la versión del proyecto en desarrollo, de manera que las funcionalidades presentes en ella pueden no estar completadas o a la espera de realización de sus tests.
+
+#### Ramas secundarias
+##### Ramas de funcionalidad
+El trabajo ha sido organizado en tareas asignadas a parejas de desarrollo, de modo que cada vez que se proceda a implementar una nueva funcionalidad es necesaria la creación de una nueva rama a partir de la última versión de _develop_ con la siguiente nomenclatura: _taskXX_NombreDeLaFuncionalidad_.<br/>En esta rama podremos implementar los cambios que sean necesarios. Una vez la funcionalidad ha sido completada y probada adecuadamente por la pareja se considerará completada y será mergeada a _develop_.
+
+##### Ramas de pruebas
+Para la implementación de las pruebas se ha decidido implementar toda la funcionalidad en primer lugar, tras lo cual, identificar todas las pruebas que son necesarias; tanto unitarias, como de modelo, de APIs, de navegación y de carga.
+<br/>Una vez estas son identificadas se reparten entre todos los miembros del equipo de manera que se realizaran una cantidad coherente de tests con respecto a la cantidad de funcionalidad implementada por cada miembro.
+<br/>De esta manera, se creará una rama de pruebas a partir de la última versión de la rama _develop_ cada vez que se vayan a implementar tests siguiendo la nomenclatura: _test_título_. El título corresponderá al UVUS del miembro del equipo que desarrolla los tests o bien el nombre de la funcionalidad o tipo de test que se implemente.
+<br/>Una vez que todos los tests asignados a dicha rama son completados, esta se mergeará a la rama _develop_.
+
+##### Ramas de despliegue
+Para el despliegue de la aplicación se ha creado una rama con el nombre _deploy_ la cual contendrá la versión en producción del proyecto con la configuración necesaria para poder ser desplegada en Heroku.
+<br/> En esta rama se realizarán todos los cambios realizados con el despliegue del proyecto, los cuales serán mergeados a _develop_ y _master_.
+
+##### Ramas de correciones
+Para la subsanación de errores encontraremos dos situaciones posibles:
+* Errores no críticos: Cuando los errores no requieran ser incorporados de inmediato a la versión en producción se reutilizarán en la medida de lo posible las ramas con la funcionalidad en la que se encontró el fallo. En caso de implicar a varias ramas se creará una nueva a partir de _develop_ siguiendo la siguiente nomenclatura: _fix_Titulo_.
+* Errores críticos: Cuando los errores requieran ser incorporados de inmediato a la versión en producción se creará una nueva rama a partir de _master_ ya que ahí podemos encontrar la versión en producción. Una vez se hayan aplicado todos los cambios para subsanar el fallo encontrado, dicha rama se mergeará a _develop_, _master_ y _deploy_.
+
+### Commits
+Los commits se realizarán siempre que hayamos realizado un avance sustancial en alguna de las ramas secundarias, de modo que se puedan detectar mejor los posibles errores cometidos y quedé un registro de todos los cambios que se han realizado. Esto implica que se debe evitar en la medida de lo posible realizar commits de funcionalidades completas o de cambios leves a menos que sean requeridos de forma urgente.
+</br>Además se definirá el siguiente formato para los commits:
 
 ## Gestión de la construcción e integración continua
 
