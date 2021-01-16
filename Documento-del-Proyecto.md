@@ -162,6 +162,62 @@ Para este tipo de despliegue deberemos entrar en la carpeta decide donde se encu
 * Lanzar la aplicación en local: `python ./manage.py runserver`
 
 ## Gestión de incidencias
+### Proceso de gestión de incidencias internas
+Las incidencias internas se deben crear cuando un miembro del equipo de desarrollo detecta una falla en una parte del proyecto en la que no ha participado perteneciente a su subsistema. Estas pasan por las siguientes etapas:
+1. El miembro que detecto la falla lo notifica al jefe de proyecto usando los medios de comunicación establecidos.
+2. El jefe de proyecto crea en el tablero Kanban del proyecto en la columna _Incidencias_ una tarjeta indicando en esta el título, una breve descripción, la prioridad y el tipo (este podrá ser _bugInterno_ o _despliegue_), además de asignarle el estado de _identificada_.
+3. El jefe de proyecto crea en el repositorio de Drive la copia de la plantilla correspondiente para que sea rellenada.
+4. El miembro que detecto la falla rellena la parte a la descripción del problema y los detalles correspondientes a la identificación.
+5. El jefe de proyecto actualiza el estado de la incidencia a _resolviendo_ y asigna la resolución de esta siguiendo la siguiente estrategia:
+    * Si la incidencia tiene prioridad baja será resuelta por el miembro que la identificó.
+    * Si la incidencia tiene prioridad media será resuelta por un miembro que haya participado en el desarrollo de esa parte del proyecto.
+    * Si la incidencia tiene prioridad alta o es de tipo despliegue será resuelta por el jefe de proyecto.
+6. El miembro asignado resuelve la incidencia realizando el correspondiente commit con los cambios, rellena la información correspondiente a la solución de la incidencia en la plantilla y notifica al jefe de proyecto de la resolución de la incidencia (si es necesario).
+7. El jefe de proyecto revisa la resolución aprobándola o no. En caso de que no, se retroalimentará al miembro para que mejore la resolución hasta que sea aprobada actualizando el estado de esta a _resuelta_.
+8. El miembro unifica los cambios con la rama de desarrollo del proyecto. 
+
+### Proceso de gestión de incidencias externas
+Las incidencias externas se deben crear cuando un miembro del equipo de desarrollo detecta una falla en una parte del proyecto en la que no ha participado perteneciente a otro subsistema o se notifica de una falla de nuestro subsistema que afecta a otro equipo.
+#### Recibidas
+Estas pasan por las siguientes etapas:
+1. El jefe de proyecto crea en el tablero Kanban del proyecto en la columna _Incidencias_ una tarjeta indicando en esta el título, una breve descripción, la prioridad y el tipo (este será _bugIntegración_), además de asignarle el estado de _identificada_.
+2. El jefe de proyecto crea en el repositorio de Drive la copia de la plantilla correspondiente y rellena la parte de la descripción del problema y los detalles correspondientes a la identificación.
+3. El jefe de proyecto actualiza el estado de la incidencia a _resolviendo_ y asigna la resolución de esta siguiendo la siguiente estrategia:
+    * Si la incidencia tiene prioridad baja o media será resuelta por un miembro que haya participado en el desarrollo de esa parte del proyecto.
+    * Si la incidencia tiene prioridad alta será resuelta por el jefe de proyecto.
+4. El miembro asignado resuelve la incidencia realizando el correspondiente commit con los cambios, rellena la información correspondiente a la solución de la incidencia en la plantilla y notifica al jefe de proyecto de la resolución de la incidencia.
+5. El representante del subsitema que notificó la falla revisa la resolución aprobándola o no. En caso de que no, se retroalimentará al jefe de proyecto para que mejore la resolución hasta que sea aprobada, tras lo cual este actualiza el estado de esta a _resuelta_.
+6. El miembro unifica los cambios con la rama del otro subsistema correspondiente y con la rama de desarrollo. 
+
+#### Identificadas
+Estas pasan por las siguientes etapas:
+1. El miembro que detecto la falla lo notifica al jefe de proyecto usando los medios de comunicación establecidos.
+2. El jefe de proyecto crea en el tablero Kanban del proyecto en la columna _Incidencias_ una tarjeta indicando en esta el título, una breve descripción, la prioridad y el tipo (este será _bugIntegración_), además de asignarle el estado de _identificada_.
+3. El jefe de proyecto crea en el repositorio de Drive la copia de la plantilla correspondiente para que sea rellenada.
+4. El miembro que detecto la falla rellena la parte a la descripción del problema y los detalles correspondientes a la identificación.
+5. El jefe de proyecto se comunica con el representante del subsistema relacionada y le notifica el problema.
+6. El representante del subsistema relacionado informa de la resolución de la incidencia.
+7. El jefe de proyecto revisa la resolución aprobándola o no. En caso de que no, se retroalimentará al miembro para que mejore la resolución hasta que sea aprobada actualizando el estado de esta a _resuelta_.
+8. El jefe de proyecto rellena la información correspondiente a la solución de la incidencia en la plantilla y unifica los cambios con la rama de desarrollo del proyecto. 
+
+### Elementos de las incidencias
+* **Título:** Seguirá el formato _I-XX: Descripción_ donde _XX_ es el número de la incidencia y _Descripción_ la aportada en el tablero Kanban. 
+* **Descripción:** Descripción detallada de la falla detectada.
+* **Prioridad.** Esta podrá tener los siguientes valores: 
+  * **Baja:** La falla detectada es estética o para mejorar la usabilidad de la aplicación.
+  * **Media:** La falla detectada es afecta al correcto funcionamiento de un subsistema.
+  * **Alta:** La falla detectada es afecta al correcto funcionamiento de uno o más subsistemas o es crítica para la aplicación al completo.
+* **Tipo.** Este podrá tener los siguientes valores:
+  * **BugInterno:** Falla perteneciente a nuestro subsistema.
+  * **BugIntegración:** Falla perteneciente a nuestro subsistema que afecta a otro o de otro subsistema que afecta al nuestro.
+  * **Despliegue:** Falla perteneciente al despligue de la aplicación.
+* **Solución:** Descripción detallada de la solución aplicada.
+* **Archivos nuevos:** Listado de nuevos archivos creados para la resolución de la incidencia, incluyendo una breve explicación de estos si se considera necesario.
+* **Archivos modificados:** Listado de archivos modificados para la resolución de la incidencia, incluyendo una breve explicación de estos si se considera necesario.
+* **Detalles:** Fecha, hora e individuos que identificaron y resolvieron la incidencia, y commit de la resolución. 
+
+### Plantilla
+La plantilla utilizada para las incidencias se encuentra en el repositorio de Drive del proyecto: [Plantilla](https://docs.google.com/document/d/1Zk0EZuxoqgN3cozPhwKiPMpyD7n9paU6GFtWFdwYyVA/edit?usp=sharing)
 
 ## Gestión del código fuente
 
