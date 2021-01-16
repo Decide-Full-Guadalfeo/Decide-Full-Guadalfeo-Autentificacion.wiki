@@ -1,8 +1,8 @@
-# Resumen Ejecutivo
+## Resumen Ejecutivo
 
-## Indicadores del proyecto
+### Indicadores del proyecto
 
-### Leyenda
+#### Leyenda
 
 * **Commits:** solo contar los commits hechos por miembros del equipo, no los commits previos
 * **LoC (líneas de código):** solo contar las líneas producidas por el equipo y no las que ya existían o las que se producen al incluir código de terceros
@@ -10,11 +10,11 @@
 * **Issues:** solo contar las issues gestionadas dentro del proyecto y que hayan sido gestionadas por el equipo
 * **Incremento:** principal incremento funcional del que se ha hecho cargo el miembro del proyecto
 
-### Tablas de Indicadores
+#### Tablas de Indicadores
 
 Para contabilizar correctamente el desempeño de cada miembro no es suficiente una tabla individual, ya que se ha realizado una implementación por parejas de modo que buena parte del trabajo es compartido. Por ello, se incluye una tabla individual, otra por parejas, y otra en la que se han procesado esos datos reflejando la realidad del proyecto.
 
-#### Indicadores individuales sin procesar					
+##### Indicadores individuales sin procesar					
 
 | Miembro del Equipo        | Horas | Commits | LoC | Test | Issues | Incremento |
 |:--------------------------|:------|:--------|:----|:-----|:-------|:-----------|
@@ -25,7 +25,7 @@ Para contabilizar correctamente el desempeño de cada miembro no es suficiente u
 | Reina Gutiérrez, Enrique  | 40,35 |   129   |17779|   3  |   10   |  3        |
 | **TOTAL**                 |112,73 |   196   |20087|  66  |   13   |  11       |
 
-#### Indicadores por parejas					
+##### Indicadores por parejas					
 
 | ID Pareja        | Commits | LoC | Test |
 |:--------------------------|:------|:--------|:----|
@@ -33,7 +33,7 @@ Para contabilizar correctamente el desempeño de cada miembro no es suficiente u
 | Pareja 2      |   158   | 19621 |  42  |
 | **TOTAL**     |   196   | 20087 |  66  |
 
-#### Indicadores individuales tras procesado				
+##### Indicadores individuales tras procesado				
 
 | Miembro del Equipo        | Horas | Commits | LoC | Test | Issues | Incremento |
 |:--------------------------|:------|:--------|:----|:-----|:-------|:-----------|
