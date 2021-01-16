@@ -18,39 +18,57 @@
 
 ## Resumen Ejecutivo
 
-[Detalles sobre la documentación](https://github.com/EGCETSII/Entregables/wiki/Documento-del-proyecto)
-
 ## Indicadores del proyecto
 
 ### Leyenda
 
-* **Commits:** solo contar los commits hechos por miembros del equipo, no lo commits previos
+* **Commits:** solo contar los commits hechos por miembros del equipo, no los commits previos
 * **LoC (líneas de código):** solo contar las líneas producidas por el equipo y no las que ya existían o las que se producen al incluir código de terceros
-* **Test:** solo contar los test realizados por el equipo nuevos
+* **Test:** solo contar los tests nuevos realizados por el equipo 
 * **Issues:** solo contar las issues gestionadas dentro del proyecto y que hayan sido gestionadas por el equipo
 * **Incremento:** principal incremento funcional del que se ha hecho cargo el miembro del proyecto
 
 ### Tablas de Indicadores
+#### Indicadores sin procesar					
 
 | Miembro del Equipo        | Horas | Commits | LoC | Test | Issues | Incremento |
 |:--------------------------|:------|:--------|:----|:-----|:-------|:-----------|
-| Alonso Díez, Jaime        |       |         |     |      |        |            |
-| Fuentes Goméz, Alejandro  |       |         |     |      |        |            |
-| Moreno Olmo, Miguel Ángel |       |         |     |      |        |            |
-| Muñoz Ramírez, Víctor     |       |         |     |      |        |            |
-| Pardo Pastor, Carlos      |       |         |     |      |        |            |
-| Reina Gutiérrez, Enrique  |       |         |     |      |        |            |
-| **TOTAL**                 |       |         |     |      |        |            |
+| Alonso Díez, Jaime        |  12,3 |   22    | 148 |  12  |    0   |  2       |
+| Fuentes Goméz, Alejandro  |  11,3 |    3    |  23 |  2   |    0   |  0        |
+| Moreno Olmo, Miguel Ángel |  22,4 |   13    | 295 |  10  |    2   |  3        |
+| Muñoz Ramírez, Víctor     | 26,38 |   29    | 1842|  39  |    1   |  3        |
+| Reina Gutiérrez, Enrique  | 40,35 |   129   |17779|   3  |   10   |  3        |
+| **TOTAL**                 |112,73 |   196   |20087|  66  |   13   |  11       |
 
-[Google Docs Link](https://docs.google.com/spreadsheets/d/1tnu7rXgycbbQcv63NgrdtBT5Wb2T5IVyk3B8fLCgWsM/edit?usp=sharing)
+#### Indicadores por parejas					
+
+| ID Pareja        | Commits | LoC | Test |
+|:--------------------------|:------|:--------|:----|
+| Pareja 1      |   38    | 466   |  24  |
+| Pareja 2      |   158   | 19621 |  42  |
+| **TOTAL**     |   196   | 20087 |  66  |
+
+#### Indicadores tras procesado				
+
+| Miembro del Equipo        | Horas | Commits | LoC | Test | Issues | Incremento |
+|:--------------------------|:------|:--------|:----|:-----|:-------|:-----------|
+| Alonso Díez, Jaime        |  12,3 |   20    | 178 |  12  |    0   |  2       |
+| Fuentes Goméz, Alejandro  |  11,3 |   13    |  83 |  2   |    0   |  0        |
+| Moreno Olmo, Miguel Ángel |  22,4 |   20    | 295 |  10  |    2   |  3        |
+| Muñoz Ramírez, Víctor     | 26,38 |   38    | 1900|  39  |    1   |  3        |
+| Reina Gutiérrez, Enrique*  | 40,35 |   50   | 2100|   9**  |   10   |  3        |
+| **TOTAL**                 |112,73 |   141   | 4556|  63  |   13   |  11       |
+
+*: Muchos commits son de una única linea modificando travis etc, aprox 67 commits útiles y LOC se aplica lo mismo mas reimport del proyecto entero, líneas útiles aprox. 2300
+
+**: Revisión de tests que resultaron en elaborarlos de nuevo: 6 
 
 ## Integración con otros equipos
-* Decide-Full-Guadalfeo-Autentificación: Breve descripción
-* Decide-Full-Guadalfeo-CabinaDelVotación: Breve descripción
-* Decide-Full-Guadalfeo-Votaciones: Breve descripción
-* Decide-Full-Guadalfeo-Visualización: Breve descripción
+* Decide-Full-Guadalfeo-CabinaDelVotación: Se incluyó el acceso a las vistas de votación desde la página principal tras logeo. Se añadieron dos metodos a la API del módulo para obtener un VotingUser a partir del token y para obtener el sexo de un VotingUser. Por último se añadió una visualización de las votaciones disponibles desde la página principal.
+* Decide-Full-Guadalfeo-Votaciones: No fue necesaria.
+* Decide-Full-Guadalfeo-Visualización: Se actualizó el menú principal para que fuese consistente con el resto de módulos. Además, se subsanaron errores en el listado de votos debidos a nuestro módulo. Estos cambios están reflejados en nuestro repositorio, pero no es seguro que esté en el suyo ya que no lo comunicaron.
 
-## Descripción del sitema
+## Descripción del sistema
 
 ## Visión Global del proceso de desarrollo
 
