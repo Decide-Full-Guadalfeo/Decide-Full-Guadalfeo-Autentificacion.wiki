@@ -240,7 +240,25 @@ Para la subsanación de errores encontraremos dos situaciones posibles:
 
 ### Commits
 Los commits se realizarán siempre que hayamos realizado un avance sustancial en alguna de las ramas secundarias, de modo que se puedan detectar mejor los posibles errores cometidos y quedé un registro de todos los cambios que se han realizado. Esto implica que se debe evitar en la medida de lo posible realizar commits de funcionalidades completas o de cambios leves a menos que sean requeridos de forma urgente.
-</br>Además se definirá el siguiente formato para los commits:
+<br/>Podremos encontrar dos tipos de commits, aquellos realizados por parejas y aquellos realizados individualmente. De esta forma se definen los siguientes formatos para los commits:
+
+<br/>**Commit de una pareja**
+> TITULO<br/>Descripción. Realizado por la pareja: UVUS de los miembros.
+
+<br/>
+[Ejemplo de commit de una pareja](https://github.com/Decide-Full-Guadalfeo/Decide-Full-Guadalfeo-Autentificacion/commit/7b927af0aba0e798890f574c7fd260ce37f25e77)
+
+<br/>**Commit individual**
+> TITULO<br/>Descripción.(Obligatorio) Realizado por: UVUS del miembro.(Opcional)
+
+<br/>
+[Ejemplo de commit individual](https://github.com/Decide-Full-Guadalfeo/Decide-Full-Guadalfeo-Autentificacion/commit/991127475352bcdef1d4ce42bb42109102e77f0f)
+
+<br/>
+
+* TITULO: Frase que deberá indicar brevemente el objeto del commit. Deberá estar en mayúsculas.
+* Descripción: Pequeño párrafo que debe explicar los cambios que se han realizado con detalle, pero sin llegar al nivel de implementación.
+
 
 ## Gestión de la construcción e integración continua
 
