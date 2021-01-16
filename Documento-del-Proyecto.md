@@ -223,6 +223,8 @@ Estas pasan por las siguientes etapas:
 ### Plantilla
 La plantilla utilizada para las incidencias se encuentra en el repositorio de Drive del proyecto: [Plantilla](https://docs.google.com/document/d/1Zk0EZuxoqgN3cozPhwKiPMpyD7n9paU6GFtWFdwYyVA/edit?usp=sharing)
 
+### Ejemplos de incidencias (TODO)
+
 ## Gestión del código fuente
 
 ## Gestión de la construcción e integración continua
