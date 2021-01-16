@@ -203,6 +203,10 @@ Estas pasan por las siguientes etapas:
 ### Elementos de las incidencias
 * **Título:** Seguirá el formato _I-XX: Descripción_ donde _XX_ es el número de la incidencia y _Descripción_ la aportada en el tablero Kanban. 
 * **Descripción:** Descripción detallada de la falla detectada.
+* **Estado.** Esta podrá tener los siguientes valores: 
+  * **Identificada:** La falla ha sido detectada pero está sin asignar.
+  * **Resolviendo:** La falla ha sido asignada y se está buscando una solución.
+  * **Resuelta:** La falla ha sido resuelta y se ha completado el informe de incidencia.
 * **Prioridad.** Esta podrá tener los siguientes valores: 
   * **Baja:** La falla detectada es estética o para mejorar la usabilidad de la aplicación.
   * **Media:** La falla detectada es afecta al correcto funcionamiento de un subsistema.
