@@ -75,7 +75,91 @@ Para contabilizar correctamente el desempeño de cada miembro no es suficiente u
 
 ## Visión Global del proceso de desarrollo
 
-## Entonro de desarrollo
+## Entorno de desarrollo
+### Entornos utilizados por el equipo
+
+#### Aspectos generales
+* Todos los miembros han utilizado la versión de Python 3.8.5 como lenguaje.
+
+#### Aspectos individuales
+* Hay un integrante del grupo, Enrique Reina Gutiérrez, que ha realizado una partición en su dispositivo y ha utilizado Ubuntu 20.04 de forma nativa en su ordenador, utilizando PyCharm para programar.
+
+* Hay un integrante del grupo, Alejandro Fuentes Gómez, que ha utilizado una máquina virtual para el desarrollo del proyecto, en concreto VirtualBox 6.1 con Ubuntu 20.04 LTS, utilizando Visual Studio Code para programar.
+
+* El resto de integrantes han utilizado una máquina virtual para el desarrollo del proyecto, en concreto VirtualBox 6.1 con Ubuntu 20.04 liver server, utilizando Visual Studio Code para programar.
+
+### Dependencias
+
+Para el correcto funcionamiento de la aplicación, poder trabajar con el código, implementar las extensiones planificadas, integrar los cambios de otros modulos, probar la aplicación de forma completa y exhaustiva comprobando la cobertura de las pruebas, así como el despliegue en local y en Heroku; ha sido necesaria la instalación de las siguientes dependencias:
+* Django versión 2.0
+* Pycryptodome versión 3.6.6
+* Django REST Framework versión 3.7.7
+* Django Cors Headers versión 2.1.0
+* Requests versión 2.18.4
+* Django Filter versión 1.1.0
+* Pyscopg2 Binary versión 2.7.4
+* Django REST Swagger versión 2.2.0
+* Coverage versión 4.5.2
+* Django Nose versión 1.4.6
+* Jsonnet versión 0.12.1
+* Django Allauth versión 0.44.0
+* Django Social Auth App versión 4.0.0
+* Parameterized versión 0.8.1
+* Selenium
+* Django Heroku
+* Gunicorn
+* Python Telegram Bot
+
+De forma adicional a estas dependencias será necesaria la instalación de otras herramientas:
+* Extensión de Selenium IDE para nuestro navegador (Implementación de pruebas de interfaz de usuario)
+* Navegador Chromium y chromedriver (Ejecución de pruebas de interfaz de usuario)
+* Locust (Ejecución de pruebas de carga)
+* Docker y Docker Compose (Despliegue en contenedores)
+
+### Proceso de instalación
+
+#### Sistema y preparación del entorno
+En caso de querer trabajar en una máquina virtual será necesaria la versión de VirtualBox 6.1 con la imagen de Ubuntu 20.04 live server o Ubuntu 20.4 LTS instalada. En caso de querer trabajar de forma nativa deberemos tener un dispositivo o partición de uno con el sistema operativo Ubuntu 20.4 LTS. 
+
+Una vez tengamos nuestro sistema Ubuntu lo primero que deberemos hacer será instalar las siguientes herramientas:
+* Git (Control de versiones)
+* Pip (Gestión de paquetes Python)
+
+Tras esto, clonaremos el repositorio del proyecto a nuestro sistema a través del siguiente enlace:<br/>[https://github.com/Decide-Full-Guadalfeo/Decide-Full-Guadalfeo-General.git](https://github.com/Decide-Full-Guadalfeo/Decide-Full-Guadalfeo-General.git)
+
+A continuación, crearemos un entorno virtual: `python3 -m env nombreEntorno`
+
+Una vez haya sido creado accederemos a él: `source nombreEntorno/bin/activate`
+
+Para instalar las dependencias antes mencionadas deberemos ir a la carpeta de nuestro proyecto clonado donde se encuentre el archivo requirements.txt.
+<br/>Desde ahí ejecutaremos el siguiente comando para instalarlas: `pip install -r requirements.txt`
+
+#### Creación y configuración de la base de datos
+En primer lugar, desde nuestro entorno deberemos instalar la siguiente herramienta:
+* Postgres (Gestión de la base de datos)
+
+Tras esto deberemos realizar las siguientes acciones:
+
+* Acceder a postgres: `sudo su - postgres`
+* Crear el usuario de la aplicación: `psql -c "create user decide with password 'decide'"`
+* Crear la base datos y asociarla a nuestro usuario: `psql -c "create database decidegeneral owner decide"`
+* Dar permisos al usuario para crear bases de datos (necesario para la ejecución de tests): `psql -c "ALTER USER decide CREATEDB"`
+* Salir de postgres: `exit`
+
+#### Despliegue en local
+Para este tipo de despliegue deberemos entrar en la carpeta decide donde se encuentra el archivo manage.py. Una vez dentro ejecutaremos las siguientes acciones:
+
+* Crear un archivo _local_settings.py_ a partir de _local_settings.example.py_. En este archivo será necesario modificar:
+  * La URL de _BASEURL_ con el valor que prefiramos, por ejemplo: _'http://localhost:8000'_.
+  * Las URLs de _APIS_ por _BASEURL_.
+  * El valor de _NAME_ a _'decidegeneral'_.
+  * El valor de _PASSWORD_ a _'decide'_.
+  * El valor de _USER_ a _'decide'_.
+  * El valor de _HOST_ a _'localhost'_.
+* Migrar el proyecto a nuestra base de datos: `python ./manage.py migrate`
+* Crear un superusuario (necesario para acceder a la parte de administración): `python ./manage.py createsuperuser`
+(Las dos últimas acciones no será necesario realizarlas de nuevo a menos que hagamos un flush de la base de datos.)
+* Lanzar la aplicación en local: `python ./manage.py runserver`
 
 ## Gestión de incidencias
 
