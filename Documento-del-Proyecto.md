@@ -67,9 +67,9 @@ Para contabilizar correctamente el desempeño de cada miembro no es suficiente u
 **: Revisión de tests que resultaron en elaborarlos de nuevo: 6 
 
 ## Integración con otros equipos
-* **Decide-Full-Guadalfeo-CabinaDelVotación:** Se incluyó el acceso a las vistas de votación desde la página principal tras logeo. Se añadieron dos metodos a la API del módulo para obtener un VotingUser a partir del token y para obtener el sexo de un VotingUser. Por último se añadió una visualización de las votaciones disponibles desde la página principal.
-* **Decide-Full-Guadalfeo-Votaciones:** Se incluyó que para los usuarios la posibilidad de elegir la candidatura a la que pertenecen.
-* **Decide-Full-Guadalfeo-Visualización:** Se actualizó el menú principal para que fuese consistente con el resto de módulos. Además, se subsanaron errores en el listado de votos debidos a nuestro módulo. Estos cambios están reflejados en nuestro repositorio, pero no es seguro que esté en el suyo ya que no lo comunicaron.
+* [Decide-Full-Guadalfeo-Cabina:](https://github.com/Decide-Full-Guadalfeo/Decide-Full-Guadalfeo-Cabina) Se incluyó el acceso a las vistas de votación desde la página principal tras logeo. Se añadieron dos metodos a la API del módulo para obtener un VotingUser a partir del token y para obtener el sexo de un VotingUser. Por último se añadió una visualización de las votaciones disponibles desde la página principal.
+* [Decide-Full-Guadalfeo-Votaciones:](https://github.com/Decide-Full-Guadalfeo/Decide-Full-Guadalfeo-Votaciones) Se incluyó que para los usuarios la posibilidad de elegir la candidatura a la que pertenecen.
+* [Decide-Full-Guadalfeo-Visualización:](https://github.com/Decide-Full-Guadalfeo/Decide-Full-Guadalfeo-Visualizacion) Se actualizó el menú principal para que fuese consistente con el resto de módulos. Además, se subsanaron errores en el listado de votos debidos a nuestro módulo. Estos cambios están reflejados en nuestro repositorio, pero no es seguro que esté en el suyo ya que no lo comunicaron.
 
 ## Descripción del sistema
 
