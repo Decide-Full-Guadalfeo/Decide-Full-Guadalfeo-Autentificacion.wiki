@@ -1,8 +1,8 @@
 # Decide-Full-Guadalfeo-Autenticación
-* Grupo 1
-* Curso escolar: 2020/2021
-* Asignatura: Evolución y gestión de la configuración
-* Milestone en el que se entrega la documentación: M3/M4
+* **Grupo:** 1
+* **Curso escolar:** 2020/2021
+* **Asignatura:** Evolución y gestión de la configuración
+* **Milestone en el que se entrega la documentación:** M3/M4
 
 # Miembros del equipo (en orden alfabético según apellido): escala de 1 al 10 con el esfuerzo hecho en el proyecto (10 mayor implicación, 1 menor implicación):
 * Alonso Díez, Jaime: 9
@@ -67,9 +67,9 @@ Para contabilizar correctamente el desempeño de cada miembro no es suficiente u
 **: Revisión de tests que resultaron en elaborarlos de nuevo: 6 
 
 ## Integración con otros equipos
-* Decide-Full-Guadalfeo-CabinaDelVotación: Se incluyó el acceso a las vistas de votación desde la página principal tras logeo. Se añadieron dos metodos a la API del módulo para obtener un VotingUser a partir del token y para obtener el sexo de un VotingUser. Por último se añadió una visualización de las votaciones disponibles desde la página principal.
-* Decide-Full-Guadalfeo-Votaciones: No fue necesaria.
-* Decide-Full-Guadalfeo-Visualización: Se actualizó el menú principal para que fuese consistente con el resto de módulos. Además, se subsanaron errores en el listado de votos debidos a nuestro módulo. Estos cambios están reflejados en nuestro repositorio, pero no es seguro que esté en el suyo ya que no lo comunicaron.
+* **Decide-Full-Guadalfeo-CabinaDelVotación:** Se incluyó el acceso a las vistas de votación desde la página principal tras logeo. Se añadieron dos metodos a la API del módulo para obtener un VotingUser a partir del token y para obtener el sexo de un VotingUser. Por último se añadió una visualización de las votaciones disponibles desde la página principal.
+* **Decide-Full-Guadalfeo-Votaciones:** Se incluyó que para los usuarios la posibilidad de elegir la candidatura a la que pertenecen.
+* **Decide-Full-Guadalfeo-Visualización:** Se actualizó el menú principal para que fuese consistente con el resto de módulos. Además, se subsanaron errores en el listado de votos debidos a nuestro módulo. Estos cambios están reflejados en nuestro repositorio, pero no es seguro que esté en el suyo ya que no lo comunicaron.
 
 ## Descripción del sistema
 
