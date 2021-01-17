@@ -338,12 +338,13 @@ Tras esto deberemos realizar las siguientes acciones:
 Para este tipo de despliegue deberemos entrar en la carpeta decide donde se encuentra el archivo manage.py. Una vez dentro ejecutaremos las siguientes acciones:
 
 * Crear un archivo _local_settings.py_ a partir de _local_settings.example.py_. En este archivo será necesario modificar:
-  * La URL de _BASEURL_ con el valor que prefiramos, por ejemplo: _'http://localhost:8000'_.
+  * La URL de _BASEURL_ con el valor que prefiramos, por ejemplo: _'http://localhost:8000'_, y colocarlo encima de _APIS_.
   * Las URLs de _APIS_ por _BASEURL_.
-  * El valor de _NAME_ a _'decidegeneral'_.
-  * El valor de _PASSWORD_ a _'decide'_.
-  * El valor de _USER_ a _'decide'_.
-  * El valor de _HOST_ a _'localhost'_.
+  * Dentro de _DATABASES_ hay que:
+    * Cambiar el valor de _NAME_ a _'decidegeneral'_.
+    * Añadir el valor de _PASSWORD_ igualado a _'decide'_.
+    * Cambiar el valor de _USER_ a _'decide'_.
+    * Cambiar el valor de _HOST_ a _'localhost'_.
 * Migrar el proyecto a nuestra base de datos: `python ./manage.py migrate`
 * Crear un superusuario (necesario para acceder a la parte de administración): `python ./manage.py createsuperuser`
 (Las dos últimas acciones no será necesario realizarlas de nuevo a menos que hagamos un flush de la base de datos.)
