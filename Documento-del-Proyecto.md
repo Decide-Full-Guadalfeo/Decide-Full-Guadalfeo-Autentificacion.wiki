@@ -612,15 +612,15 @@ Luego, al aceptar ese enlace, lo primero que hará será introducir una contrase
 
 Para realizar todos estos cambios, el progreso a seguir sería el siguiente:
 
-Obtenemos una rama que se llame task_EmailLogin que tenga como base develop. A su vez, se creará la tarjeta correspondiente a la tarea y se asignará los encargados de realizar la tarea en el proyecto de github.
+Obtenemos una rama que se llame _task_EmailLogin_ que tenga como base _develop_. A su vez, se creará la tarjeta correspondiente a la tarea y se asignará los encargados de realizar la tarea en el proyecto de GitHub.
 
-Además, se generará ya el informe de incremento correspondiente en el drive del equipo.
+Además, se generará ya el informe de incremento correspondiente en el repositorio de Drive del equipo.
 
-Para realizar el cambio primero será necesario añadir un enlace en la vista de template de login.html la cual rediriga a una vista con un form donde solo tenga de campo un email.
+Para realizar el cambio primero será necesario añadir un enlace en la vista de template de login.html la cual redirija a una vista con un formulario donde solo tenga de campo un email.
 
-Luego, será necesario crear el controlado que gestione el comportamiento de la nueva funcionalidad.
+Luego, será necesario crear el controlador que gestione el comportamiento de la nueva funcionalidad.
 
-Para ello en views.py se crea una clase que extienda de API View y se creen sus respectivos métodos get y post.
+Para ello en _views.py_ se crea una clase que extienda de API View y se creen sus respectivos métodos get y post.
 
 El get simplemente se encarga de renderizar la vista y el post de crear el usuario y redireccionar a la vista main.
 Para ser mas exactos, en post iría:
@@ -645,17 +645,17 @@ send_mail(
     ['to@example.com'],
     fail_silently=False,)
 ````
-Sería necesario incluir en las url.py la nueva clase que gestione la nueva funcionalidad.
+Sería necesario incluir en las _urls.py_ la nueva clase que gestione la nueva funcionalidad.
 
 Como modificación, interesaría añadir a la vista de modificar perfil de usuario el poder modificar la contraseña o crear una vista nueva que se encargue de modificar la contraseña.
 
 Una vez el cambio esté realizado, se finaliza el informe de incremento y el jefe de proyecto revisa el trabajo realizado.
 
-Cuando se compruebe que todo funciona, se sube a la rama deploy para comprobar que funciona estando desplegado.
+Cuando se compruebe que todo funciona, se sube a la rama _deploy_ para comprobar que funciona estando desplegado.
 
-Si pasa el travis, se hace el merge de deploy con develop y se sube develop a la rama de autenticación del repositorio general.
+Si pasa el travis, se hace el merge de _deploy_ con _develop_ y se sube _develop_ a la rama de autenticación del repositorio general.
 
-Ahí finalizaría todo el proceso introducir una mejora.
+Ahí finalizaría todo el proceso de introducir esta mejora.
 
 
 ## Conclusiones y trabajo futuro
