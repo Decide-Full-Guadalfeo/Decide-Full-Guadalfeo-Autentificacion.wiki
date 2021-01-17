@@ -55,7 +55,211 @@ Para contabilizar correctamente el desempeño de cada miembro no es suficiente u
 
 ## Descripción del sistema
 
+
+### Sistema Desarrollado: Autenticación
+
+Listado de los incrementos
+
+* Login con email o usuario y contraseña
+* Login con email o usuario y contraseña
+* Login con Google
+* Login con GitHub
+* Login con LinkedIn
+* Logout
+* Registro de Usuario
+* Modificar Perfil
+* Completar perfil
+* Listado de la visualización de votaciones
+* Listado de las candidaturas de los votos no cerrados
+* Enlace a las cabinas
+
+Como módulo de autenticación el trabajo a realizar consistía en explorar las diferentes alternativas a la hora de registrarse o iniciar sesión en la plataforma de votación decide.
+
+De forma genérica, se ha definido un estilo sencillo, siguiendo la clásica estructura de menú junto con las posibles opciones: Login y Registro. Además de que la vista principal se encarga de redirigir a los diferentes módulo con los que ha sucedido la integración: cabinas y visualización.
+
+Para el Login, se dispone de una vista sencilla que permite el Login tanto con Usuario como por correo electrónico. Además se ofrece la posibilidad de realizar el Login con una de las siguientes opciones en caso de no haberse registrado desde la misma plataforma: LinkedIn, Google y GitHub.
+
+El Login mediante estas tecnologías crea un usuario pero no un VotingUser (modelo principal de autenticación, más información en la arquitectura) por lo que es necesario que posean de un VotingUser para poder participar en la candidatura y poder acceder a cabinas y votar. Por ello se tuvo que añadir un segundo paso de validación a la hora que denominamos en el proyecto como CompletarPerfil.
+
+En cuanto a ModificarPerfil, se dispone de una vista que muestra la información más relevante con objeto de ser modificada.
+
+Para el Registro, se han incluido los datos requerido por el resto de módulos: Un usuario base de Django junto con la información introducida en el modelo VotingUser: Edad, NIF, Candidatura (modelo creado por el módulo de votación)
+
+### La Arquitectura
+
+El sistema de autenticación se basa en una API sencilla junto a un modelo principal conocido como VotingUser, que tiene la siguiente estructura:
+
+```python
+class VotingUser(models.Model):
+
+    user = models.OneToOneField(User, on_delete=models.CASCADE)
+
+    dni = models.CharField(max_length=9, unique=True, validators=[
+        RegexValidator(
+            regex='^\d{8}[A-Z]{1}$',
+            message='El formato debe ser 8 digitos y una letra mayuscula.'
+        )
+    ], verbose_name="NIF")
+
+    Sexo_Enum = (
+        ('Man', 'Man'),
+        ('Woman', 'Woman'),
+    )
+    sexo = models.CharField(max_length=6, choices=Sexo_Enum, default='Woman', blank=False, verbose_name="Gender")
+
+    Titulo_Enum = (
+        ('Software', 'Software'),
+        ('Computer Technology', 'Computer Technology'),
+        ('Information Technology', 'Information Technology'),
+        ('Health', 'Health'),
+    )
+    titulo = models.CharField(max_length=22, choices=Titulo_Enum, default='Software', blank=False, verbose_name="Grade")
+
+    Curso_Enum = (
+        ('First', 'First'),
+        ('Second', 'Second'),
+        ('Third', 'Third'),
+        ('Fourth', 'Fourth'),
+        ('Master', 'Master'),
+    )
+
+    curso = models.CharField(max_length=7, choices=Curso_Enum, default='First', blank=False, verbose_name="Year")
+    candidatura = models.ForeignKey(Candidatura, blank=True, null=True, on_delete=models.SET_NULL, verbose_name="Candidature")
+
+    edad = models.PositiveIntegerField(default=18, blank=False, null=False, validators=[MinValueValidator(17), MaxValueValidator(100)], verbose_name="age")
+
+    def __str__(self):
+        return self.user.__str__()
+```
+        
+Tenemos la relación OneToOne al usuario de Django, que se encarga de incluir toda la información básica relacionada con un usuario genérico, además de ser compatible con los Forms que ya provee Django para las vistas de registro de Usuario.
+
+El atributo DNI fue introducido por nuestro modulo, para poder así no solo diferenciar a las personas que posean el mismo nombre, sino que tengamos un mayor control respecto a los datos que vinculan a dicho usuario con la Universidad de Sevilla para así poder compara y contrastar información cuando sea necesario.
+
+El atributo Sexo se introduce debido a un requisito funcional del proyecto decide, el cual impide que en la lista de hasta 10 personas de una votación,  puede haber más de 5 personas del mismo género.
+
+El atributo Titulación se introduce debido a un requisito funcional del proyecto ya que se requiere del conocimiento de las titulaciones de los usuarios para poder efectuar la votación.
+
+Al igual que Titulación, el atributo Curso es requerido debido a un requisito funcional del proyecto. Es necesario saber el curso al que pertenece el Usuario.
+
+El atributo Edad fue requerido por el módulo de Visualización para poder elaborar filtrados de los votantes/usuarios por edad ademas del filtrado correspondiente a los atributos anteriores.
+
+El atributo Candidatura se introduce debido a un requisito funcional del proyecto, ya que algunos usuarios pueden presentarse a las diferentes candidaturas. Simplemente es un ForeignKey hacia el modelo creado por el módulo de Votación que se conoce como Candidatura.
+
+### Funcionalidad
+
+Login es el hecho de hacer login en la aplicación, el cual se realiza a través de cuatro opciones diferentes:
+      
+    • Usuario o Correo y Contraseña de un perfil registrado
+    • Login con Google
+    • Login con LinkedIn
+    • Login con GitHub
+      
+Para el Login con un perfil que nombraremos VotingUser (como el modelo), en el fichero views.py se crea haciendo uso del RestAPI Framework el controlador encaragdo de Login. 
+
+Como cualquier otro login, si se hace una petición get, el sistema le devuelve la vista que facilita el acceso a la aplicación.
+
+Para el caso de autenticarse (método post del login) pasamos el usuario o correo y contraseña y llamamos a los métodos ofrecidos por Django para realizar el login.
+
+En el caso de que sea posible la autenticación, se le redirige a la vista de inicio con acceso a los elementos no disponible para el usuario sin loggear.
+
+Para el Registro, al igual que con Login, en el fichero views.py se crea el controlador encargado del Registro.
+
+En caso de una petición GET, se presentará el formulario de registro siempre y cuando sea un usuario sin loggear. En el caso de estar loggeado le informa de que ya está loggeado.
+
+Para el caso de una petición POST, primero se comprueba que el formulario es válido. En caso de que sea válido se realiza el proceso de guardar el modelo del usuario en la base de datos.
+
+Acto seguido, se hace un login y se le redirige a la vista de inicio para que pueda acceder a los elementos no disponibles para el usuario sin loggear.
+
+Para la Modificación,  lo mismo que el resto de partes identificadas.
+
+En el caso de una petición GET, se muestra el formulario con los datos a rellenar del usuario, que muestra únicamente lo datos considerados relevantes a modificar.
+
+Para la petición POST simplemente comprobamos que el form sea válido y se actualizan los valores modificados.
+
+Para CompletarPerfil, se limita a ser la mitad del formulario de registro, el cual esta compuesto por lo campos de User y VotingUser. El formulario de completar perfil consta de solo la parte de VotingUser.
+
+El POST de esos datos funciona como se ha indicado en el resto de las funcionalidades explicadas.
+
+Por último, la parte de Navegación. Esta recoge como se enlaza los diferentes módulos. Desde la vista principal alojada en http://BASEURL/, sin haber iniciado se muestra un listado de la visualización de las votaciones (estén cerradas o no) a las que si pinchas en el enlace  te redirecciona a la vista de visualización.
+
+Al igual que con las visualizaciones, se muestran las candidaturas de las votaciones que no están cerradas, que muestra los usuarios que la conforman.
+
+En cuanto a cabinas, simplemente al haber iniciado sesión, hay un enlace que simplemente lleva a una vista implementada por cabinas que se muestran las votaciones disponibles para votar.
+
+### Relación con los otros sistemas
+
+A parte de la navegación implementa en la vista principal, el menú que contiene las opciones de Login, Logout y Registro es compartido por todas las vistas (incluidas las pertenecientes a otros módulos).
+
+Además, se han elaborado dos métodos de API para el módulo de cabinas: GetVotingUser que devuelve el usuario al que corresponde un token que pase en el cuerpo de la petición y GetGenresById, que devuelve el genero del usuario con el id que se pasa en el cuerpo de la petición.
+
 ## Visión Global del proceso de desarrollo
+
+El proceso de desarrollo empieza con una lectura por parte de los requisitos del proyecto a realizar. De esta lectura, el jefe de proyecto realiza un desglose de los requisitos en tareas y hace una asignación preliminar entre los miembros del equipo. 
+
+Tras esta asignación, se realiza una reunión con los miembros del equipo, para llegar a un consenso respecto a la división de trabajo propuesta junto con una fecha límite.
+
+En caso de que el equipo no este de acuerdo, se discuten la posibles opciones hasta se llegue a un reparto aceptado por todo el equipo.
+
+El jefe de proyecto genera las tareas en el repositorio de código de GitHub del proyecto y asigna el/los encargados de realizar esa tarea. 
+
+Para el desarrollo de la tarea, el/los miembros del equipo encargados de realizarlo mueven la tarjeta a la columna de en desarrollo. Luego, se crean una rama a partir de la rama develop con el nombre de taskXX_Descripcion.
+
+En cuanto el desarrollo de la tarea haya finalizado, se debe elaborar un informe de incremento que se guarda en Drive, haciendo uso de una plantilla que se puede encontrar en la página de la wiki de enlaces útiles.
+
+Tras el informe, se informa al jefe del equipo el cual se encarga de desarrollar la revisión del trabajo realizado para comprobar que funciona correctamente. 
+
+En caso de encontrar una incidencia, se elabora una tarjeta que registre la incidencia y se asigna a la tabla de incidencias de GitHub. Además se genera un informe de incidencia cuya plantilla se encuentra en Drive y registra esta. La plantilla queda incompleta hasta que se solucione la incidencia. El jefe de proyecto en función de la prioridad de la incidencia se elige quien resuelve la incidencia. El encargado de resolver la incidencia tras solucionar la incidencia, finaliza el informe de incidencia e incluye en este el commit que la resuelve.
+
+Una vez finalizado el informe, se marca la incidencia como resuelta en el repositorio de GitHub que registra y se marca la tarea como resuelta y se mueve a la columna de realizada.
+
+Si la tarea afecta a un módulo externo, se informa al módulo afectado que la tarea esta finalizada y se suben los cambios a la rama asignada al módulo que lo desarrolla al repositorio general compartido entre todos los módulos.
+
+Como ejemplo, vamos a poner la propuesta de cambio de implementar Login con GitHub.
+
+Asumimos el paso de haber tenido la reunión y la tarea  haya sido asignada y creada la tarea en el proyecto asignado al repositorio de código del módulo.
+
+Primero nos creamos una rama que tenga como rama base la rama develop de github a través de github web o desde git. Principalmente nos basamos en GitFlow pero no se sigue tan estrictamente. Es en esta rama donde se integrarán todos lo cambios realizados durante el desarrollo del proyecto para la implementación de nuevas funcionalidades.
+
+Realizamos la investigación pertinente para realizar el cambio. En este caso específico, tenemos que crear primero una app en github desde la configuración del repositorio en configuración de desarrollador donde nos creamos una Oauth app. 
+
+Introducimos los datos deseados y desde django implementamos las url de redirect necesarias junto con la librería social-auth.
+
+Modificamos las url para que exista una que se encargue de gestionar todo el tema de los login con diferentes tecnologías, en nuestro caso /social-auth.
+
+Tras ello, se prueba el funcionamiento en local. Una vez se comprueba que funciona se realiza el informe respectivo de incremento haciendo uso de la plantilla de Drive ya comentada.
+
+El jefe de proyecto revisa el trabajo realizado, y comprueba que la nueva funcionalidad hace lo que debe y no presenta punto débiles.
+
+Al realizar las pruebas identifica que es necesario crear un VotingUser, ya que solo se crea un usuario. Por ello registra la incidencia y decide quien será quien la solucione en función de la prioridad y tipo.
+
+Pongamos para este ejemplo que es el mismo jefe de proyecto. 
+
+Este, en la misma rama de desarrollo de la tarea, resuelve el conflicto añadiendo una restricción que para seguir haciendo uso de la aplicación es necesario crear un VotingUser.
+
+Una vez el fix este realizado y se pruebe, finaliza el informe de incidencias, actualiza el estado de la incidencia en github y sube los cambios al repositorio. Una vez subidos, se hace merge con la rama develop.
+
+Además, se hara merge con la rama deploy que es la encargada de desplegar el sistema en la nube y ejecuta el Travis.
+
+### Herramientas Usadas
+
+En el caso comentado anteriormente no se cubren exactamente lo que viene a ser todo el proceso de desarrollo ya que faltarían las pruebas, de forma que incluimos aquí las herramientas necesarias para el desarrollo de estas.
+
+Por lo general, las herramientas usadas son tanto GitHub Web para la gestión del repositorio como git consola o git de escritorio para trabajar en local. 
+
+Por otro lado, se usa cualquier editor de texto que pueda tener un interpretador de Python como podría ser PyCharm, Visual Studio Code, Note++ y más. 
+
+Para la integración continua se utiliza TravisCi. Es necesario tener en cuenta la configuración del proyecto, ya que esta afecta mucho a la posible ejecución en TravisCi.
+
+Para el despliegue en la nube se usa Heroku. Este es un sistema remoto que ofrece un servicio de computación en la nube como se indica justo al principio y permite la integración continua con la herramienta comentada justo anteriormente, TravisCi.
+
+Se usa otra herramienta que no está relacionada con la funcionalidad como tal pero mide la calidad del código y de las pruebas: codacy. Desde su página podemos ver una panel de configuración que nos muestra la información  relacionada con los bad smells, líneas de código duplicadas, cobertura de las pruebas y más.
+
+Para las pruebas de vista se utiliza selenium y para las de carga, Locust. Selenium existe como addon para los diferentes navegadores que permiten registrar las acciones realizadas en los exploradores y secuenciarlas en sentencias que después pueden ser replicadas por código para poder elaborar como se indican las pruebas de vista. 
+
+Por otro lado, Locust sirve para elaborar una gran cantidad de tráfico en tu servicio, donde indicas la cantidad de usario que quiere que haya como máximo y a que ritmo quieres que vayan incrementandose.
+
+Por último pero no menos importante, también se usa docker para el despliegue de aplicación en contenedores.
 
 ## Entorno de desarrollo
 ### Entornos utilizados por el equipo
