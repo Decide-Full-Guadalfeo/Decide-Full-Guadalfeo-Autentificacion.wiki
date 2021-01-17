@@ -485,6 +485,85 @@ Los commits se realizarán siempre que hayamos realizado un avance sustancial en
 
 ## Gestión de la construcción e integración continua
 
+El contexto en el que desarrolla el proyecto es el siguiente: Existen cuatros sub-equipos cada uno con un módulo: Autenticación, Cabinas, Votación y Visualización. 
+
+Para poder gestionar los diferentes equipos, para mantener algún tipo de separación entre cada módulo de cara a la entrega, pero buscando también tener algo en común entre todo los módulos, el jefe de proyecto del módulo de Autenticación elaboro la Organización Decide-Full-Guadalfeo y creó un repositorio de código para cada equipo donde pudieran publicar todo su código con la libertad de seguir las estrategias que quisieran y tener su proyecto y wiki separado de el resto de módulos.
+
+Además, también elaboró un repositorio de código general con 6 ramas: master, develop y cuatro ramas (una para cada módulo) para que fueran haciendo actualizaciones de su código en esas ramas.
+
+El objetivo era que cada vez que el repositorio individual se hiciera una pull request a develop, se actualizara la rama correspondiente a cada módulo del repositorio general.
+
+Para todo este proceso, como ya se comenta en otros apartado es GitHub para la gestión del código en la nube junto con las tareas del proyecto asociado al repositorio GitHub y para el trabajo en local se ha usado git y git de escritorio.
+
+En nuestro repositorio privado se ha seguido parcialmente la estrategia de Git branch (ya explicada en la parte en la política de ramas).
+
+Por lo general, todas las tareas se desarrollan  en sus ramas designadas a partir de la rama develop. Sin embargo, para la integración continua tenemos otra rama que definimos como deploy. Esta rama es la encarga de de desplegar el sistema funcionando en la nube haciendo a través de TravisCi elaborando un fichero específico conocido como travis.yml
+
+Una característica curiosa es que empezamos usando travis-ci.com como sitio de integración continua al cabo del tiempo no quedamos sin créditos. Esto provocó que tuviéramos que migrar a travis-ci.org el cual funciona bastante más lento.
+
+Hablando del fichero de travis, es también importante destacar la configuración del proyecto como tal para el correcto despliegue. 
+
+Travis despliega su propia base de datos local que requiere su propia configuración por ello es necesario crear ficheros específicos que se transformen en los requeridos para travis.
+
+Esto genera un conflicto en cuanto al lanzamiento de pruebas que requieran de elementos estáticos como css, ya que no funciona los import de heroku en el settings del proyecto junto con, en este escenario, las pruebas de vista de selenium.
+
+Esto implica tener dos ficheros de configuración extra solo para que el travis sea capaz de ejecutar las pruebas y poder desplegar, sin embargo es necesario sacrificar el lanzamiento de las pruebas en local a no ser que se comenten ciertas línea del settings.py.
+
+En el travis.yml, se incluye otro proceso de integración, ya comentado anteriormente, que es el Codacy. Esta es una herramienta sugerida por la asignatura. Sirve para generan un código de calidad que nos ayuda a controlar el estado del código y la calidad de este, intentando facilitar la compresión del código.
+
+El problema es que también mide la cobertura de los tests y lo mide para todo el proyecto, por lo que en cuanto la cobertura el proyecto sale bastante pobre y el badge obtenido sale un nivel que puede que no represente el nivel real del módulo ya como decisión general de los diferentes módulos que se incluyan en cada repositorio propio únicamente las pruebas que les corresponden.
+
+Una vez finalizado el travis, si todo ha ido bien y las pruebas se han ejecutado de forma correcta y la configuración es la correcta, este debería ser capaz de desplegar en heroku la aplicación.
+
+### Construcción del software
+
+Todo lo comentado anteriormente, sirve para elaborar un software. Para entenderlo, es necesario definir los procesos que lo definen:
+
+1. Gestión de dependencias: Coordinar y proporcionar las librerías o paquetes que el código usará. La formas más modular de hacer esto es hacer uso de lo presentado en las prácticas. Nos montamos un entorno virtual haciendo uso de python-venv, para aislar las dependencias del proyecto. Incluimos en el proyecto un requirements.txt donde se indican todas la librerías que van a ser necesarias para ejecutar el proyecto.
+
+Además también se proporciona docker que permite ejecutar la aplicación desde una imagen independiente al sistema operativo. Esto se hace llamando al commando docker-compose up, que permite lanzar la aplicación de forma independienre a su configuración local.
+
+2. Empaquetado: Proceso de compilar el código junto a sus dependencias. El proyecto esta desarrollado en Django, un framework muy conocido de python. Al ser un lenguaje interpretado, es fácil importar las diferente librería que requiramos para su correcto funcionamiento. Sin embargo como se ha explicado anteriormente hay ciertas cosas que no se pueden automatizar comot al y requiere de la creación de ficheros de configuración para el travis y para el despliegue del proyecto en general como el local_settings.py y settings.py.
+
+3. Versionado: EL versionado es necesario para poder identificar los diferentes estados por lo que pasa el proyecto y permite medir la evolución de este. Además permite identificar puntos claros de funcionalidad donde el proyecto funcionaba y permite la compatibilidad con los usuarios que usen versiones antiguas.
+
+### Herramientas de soporte
+
+Hagamos un breve resumen de las herramientas utilizadas que dan soporte a este proceso de integración, que ya hemos comentado:
+
+* Heroku que ya se ha mencionado varias veces a lo largo del proyecto que sirve para el despliegue en la nube
+
+* Travis para la integración continua
+
+* Codacy para la calidad del código
+
+* GitHub como repositorio de código
+
+### Proceso de Integración
+
+Basándonos en lo ya comentado, la estrategia usada para integrar con el resto de módulos, lo primero que hacemos realizar nuestro cambios siguiendo las estrategias de ramas. Por cada merge con develop, subimos a nuestra rama del repositorio de general nuestros cambios.
+
+Una vez el resto de grupos subió ya todos los cambios propuestos, se hizo el merge de los diferentes módulos.
+
+El primero fue cabinas con votación. Una vez se solucionaron los conflictos, se mergeo autenticación. Por último se mergeó con visualización.
+
+Tras el mergeo, se probó desplegar y ejecutar las pruebas, donde cada equipo encontró diferente problemas de configuración y fallos de los distintos módulos, como es el caso de que heroku no tiene potencia suficiente para ejecutar el recuento de votos.
+
+### Indicadores de Calidad
+
+Los indicadores de calidad usados para las builds del proyecto son principalmente os ofrecidos por la herramienta Codacy:
+
+Incidencias del código: Estilo del código, líneas duplicadas, seguridad, etc que son un 53%
+
+Complejidad del código que resulta en un 4%
+
+Duplicaciones que resultante en un 9%
+
+Cobertura de tests que resultan en un 26%
+
+Y un quinto que es el hecho que el travis sea capaz de superar las pruebas por lo que el buil de este resulte satisfactorio.
+
+
 ## Gestión de liberaciones, despliegue y entregas
 
 ## Ejercicio de propuesta de cambio
