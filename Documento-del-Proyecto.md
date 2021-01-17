@@ -659,3 +659,10 @@ Ahí finalizaría todo el proceso de introducir esta mejora.
 
 
 ## Conclusiones y trabajo futuro
+Tras todo el desarrollo del proyecto hemos alcanzado las siguientes conclusiones:
+* 
+
+### Mejoras para el futuro
+* Sistema de registro y login con captcha
+* Verificación en dos pasos con email
+* Verificación en dos pasos con teléfono
