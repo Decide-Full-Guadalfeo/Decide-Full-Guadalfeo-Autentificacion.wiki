@@ -18,12 +18,12 @@ Para contabilizar correctamente el desempeño de cada miembro no es suficiente u
 
 | Miembro del Equipo        | Horas | Commits | LoC | Test | Issues | Incremento |
 |:--------------------------|:------|:--------|:----|:-----|:-------|:-----------|
-| Alonso Díez, Jaime        |  12,3 |   22    | 148 |  12  |    0   |  2       |
-| Fuentes Goméz, Alejandro  |  11,3 |    3    |  23 |  2   |    0   |  0        |
-| Moreno Olmo, Miguel Ángel |  22,4 |   13    | 295 |  10  |    2   |  3        |
-| Muñoz Ramírez, Víctor     | 32,38 |   29    | 1842|  94  |    1   |  3        |
-| Reina Gutiérrez, Enrique  | 40,35 |   129   |17779|   3  |   10   |  3        |
-| **TOTAL**                 |112,73 |   196   |20087| 121  |   13   |  11       |
+| Alonso Díez, Jaime        |  12,3 |   22    | 148 |  12  |    0   |  Modelo Voting User, Login LinkedIn y vistas html |
+| Fuentes Goméz, Alejandro  |  11,3 |    3    |  23 |  2   |    0   |  Login Github, modificar perfil y vistas Html y css |
+| Moreno Olmo, Miguel Ángel |  22,4 |   13    | 295 |  10  |    2   |  Login Linkedin, modificar perfil y vistas Html y css|
+| Muñoz Ramírez, Víctor     | 32,38 |   29    | 1842|  94  |    1   |  Login Google, Registro, Login con usuario registrado y completar perfil|
+| Reina Gutiérrez, Enrique  | 40,35 |   129   |17779|   3  |   10   |  Login Google, Login Github, Registro, Login con usuario registrado y completar perfil|
+| **TOTAL**                 |112,73 |   196   |20087| 121  |   13   |  - |
 
 ##### Indicadores por parejas					
 
@@ -35,14 +35,14 @@ Para contabilizar correctamente el desempeño de cada miembro no es suficiente u
 
 ##### Indicadores individuales tras procesado				
 
-| Miembro del Equipo        | Horas | Commits | LoC | Test | Issues | Incremento |
-|:--------------------------|:------|:--------|:----|:-----|:-------|:-----------|
-| Alonso Díez, Jaime        |  12,3 |   20    | 178 |  12  |    0   |  2       |
-| Fuentes Goméz, Alejandro  |  11,3 |   13    |  83 |  2   |    0   |  0        |
-| Moreno Olmo, Miguel Ángel |  22,4 |   20    | 295 |  10  |    2   |  3        |
-| Muñoz Ramírez, Víctor     | 32,38 |   38    | 1900|  94  |    1   |  3        |
-| Reina Gutiérrez, Enrique*  | 40,35 |   50   | 2100|   9**|   10   |  3        |
-| **TOTAL**                 |112,73 |   141   | 4556|  118 |   13   |  11       |
+| Miembro del Equipo        | Horas | Commits | LoC | Test | Issues |
+|:--------------------------|:------|:--------|:----|:-----|:-------|
+| Alonso Díez, Jaime        |  12,3 |   20    | 178 |  12  |    0   |
+| Fuentes Goméz, Alejandro  |  11,3 |   13    |  83 |  2   |    0   |
+| Moreno Olmo, Miguel Ángel |  22,4 |   20    | 295 |  10  |    2   |
+| Muñoz Ramírez, Víctor     | 32,38 |   38    | 1900|  94  |    1   |
+| Reina Gutiérrez, Enrique*  | 40,35 |   50   | 2100|   9**|   10   |
+| **TOTAL**                 |112,73 |   141   | 4556|  118 |   13   |
 
 *: Muchos commits son de una única linea modificando travis etc, aprox 67 commits útiles y LOC se aplica lo mismo mas reimport del proyecto entero, líneas útiles aprox. 2300
 
