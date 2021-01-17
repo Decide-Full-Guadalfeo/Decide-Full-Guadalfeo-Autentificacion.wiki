@@ -259,6 +259,8 @@ Para las pruebas de vista se utiliza selenium y para las de carga, Locust. Selen
 
 Por otro lado, Locust sirve para elaborar una gran cantidad de tráfico en tu servicio, donde indicas la cantidad de usario que quiere que haya como máximo y a que ritmo quieres que vayan incrementandose.
 
+Para la base de datos, se usa postgres.
+
 Por último pero no menos importante, también se usa docker para el despliegue de aplicación en contenedores.
 
 ## Entorno de desarrollo
