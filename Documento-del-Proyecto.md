@@ -567,6 +567,41 @@ Y un quinto que es el hecho que el travis sea capaz de superar las pruebas por l
 
 ## Gestión de liberaciones, despliegue y entregas
 
+### Proceso de liberación
+
+La estrategia común usada en la liberación ha sido basada en gran medida en GitFlow. Como se ha explicado en varias ocasiones, todo código que funcione y este testeado va a la rama develop usando los pull requests.
+
+Una vez estén todo los cambios en develop y esta sea comprobada, se hace un push a master del cual se crea una release o liberacón siguiendo las pautas del proceso de nombrado.
+
+En cuanto a la licencia, el proyecto usado como base Decide, tiene un fork del proyecto base original que proviene de Wadobo. Este último repositorio posee la licencia GNU Affero General Public License 3.0 (AGPL-3.0). Esta licencia es copyleft por lo que cualquier continuación del desarrollo del código debe mantener dicha licencia, por lo que la licencia bajo la cual se libera nuestro código es AGPL-3.0.
+
+### Proceso de nombrado
+
+En cuanto al nombrado, hemos seguido un proceso adaptado de otras asignaturas haciendo uso, de algo que ya se ha comentado a lo largo de todo este documento, Git Flow.
+
+Git Flow proporciona a parte de una estrategia de ramas un modelo de versionado para poder crear releases/liberaciones lógicas.
+
+Una vez tenemos el incremento de lo que en scrum se conocería como un sprint, todo el codigo que teniamos en la rama de develop, se pasa a la rama master y se crea una primera versión del proyecto con el siguiente formato: X.Y.
+
+* X: Versión mayor
+* Y: Version menor
+* Z: HotFix
+      
+La versión mayor solo se actualiza por cada sprint o iteración de desarrollo. La versión menor se actuliza cada vez que se añada una funcionalidad importante para el sistema y Z se actualiza por cada bus que se arregle del proyecto.
+
+Por lo que la primera versión de release/liberación será la 1.0.0. Si se arreglará un bug, tendría que actualizarse esta a 1.0.1. Si se implementará funcionalidad nueva, pasaría a ser 1.1.0 y si se hiciera una release nueva, sería la 2.0.0.
+
+### Proceso definido para las entregas
+
+Para la realización de  la entrega, siempre se seguirá la misma estrategia con el fin de ser metódicos y eficientes, tratando se asegurar el proceso y que sea lo más cómodo posible.
+
+Hacemos como ya hemos explicado muchas veces, haciendo uso de la estrategia de git flow obtenemos la versión última del proyecto. Se presupone que en este proceso ya ha ocurrido al integración de los diferentes módulos.
+
+Una vez generada y comprobada que no falla nada, se hace la release.
+Seguido, se comprueba que la documentación este actualizada y en caso de que no lo esté, el jefe de proyecto asigna a algún miembro del equipo para que la arregle.
+
+Esta documentación se presenta siguiendo las plantilla generadas por la asignatura.
+
 ## Ejercicio de propuesta de cambio
 
 ## Conclusiones y trabajo futuro
