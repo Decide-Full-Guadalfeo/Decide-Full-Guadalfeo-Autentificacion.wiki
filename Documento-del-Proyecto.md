@@ -604,4 +604,58 @@ Esta documentación se presenta siguiendo las plantilla generadas por la asignat
 
 ## Ejercicio de propuesta de cambio
 
+Como propuesta de cambio existen dos peticiones más además de la seleccionada. Las podemos encontrar aquí: [Propuestas de mejoras](https://drive.google.com/drive/folders/1D27f56AmpxrGJGX9XQ_MOVqp0s-PENo3?usp=sharing).
+
+La propuesta seleccionada es que el usuario facilite su correo y automáticamente se le genere una cuenta de usuario cuya contraseña se le notifique vía email.
+
+Luego, al aceptar ese enlace, lo primero que hará será introducir una contraseña nueva para acabar de completar su perfil.
+
+Para realizar todos estos cambios, el progreso a seguir sería el siguiente:
+
+Obtenemos una rama que se llame task_EmailLogin que tenga como base develop. A su vez, se creará la tarjeta correspondiente a la tarea y se asignará los encargados de realizar la tarea en el proyecto de github.
+
+Además, se generará ya el informe de incremento correspondiente en el drive del equipo.
+
+Para realizar el cambio primero será necesario añadir un enlace en la vista de template de login.html la cual rediriga a una vista con un form donde solo tenga de campo un email.
+
+Luego, será necesario crear el controlado que gestione el comportamiento de la nueva funcionalidad.
+
+Para ello en views.py se crea una clase que extienda de API View y se creen sus respectivos métodos get y post.
+
+El get simplemente se encarga de renderizar la vista y el post de crear el usuario y redireccionar a la vista main.
+Para ser mas exactos, en post iría:
+
+Necesitamos el siguiente import:
+
+```python
+from django.core.mail import send_mail
+```
+
+Dentro del método post algo parecido a esto:
+
+```python
+user = User.objects.create(
+username=’username’+str(len(User.objects.all()),
+email= form-cleamed_data[‘email’],
+password = User.objects.make_random_password())
+send_mail(
+    'Subject here',
+    'Here is the message.',
+    'from@example.com',
+    ['to@example.com'],
+    fail_silently=False,)
+````
+Sería necesario incluir en las url.py la nueva clase que gestione la nueva funcionalidad.
+
+Como modificación, interesaría añadir a la vista de modificar perfil de usuario el poder modificar la contraseña o crear una vista nueva que se encargue de modificar la contraseña.
+
+Una vez el cambio esté realizado, se finaliza el informe de incremento y el jefe de proyecto revisa el trabajo realizado.
+
+Cuando se compruebe que todo funciona, se sube a la rama deploy para comprobar que funciona estando desplegado.
+
+Si pasa el travis, se hace el merge de deploy con develop y se sube develop a la rama de autenticación del repositorio general.
+
+Ahí finalizaría todo el proceso introducir una mejora.
+
+
 ## Conclusiones y trabajo futuro
