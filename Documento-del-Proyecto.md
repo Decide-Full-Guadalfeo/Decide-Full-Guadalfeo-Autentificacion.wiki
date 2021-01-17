@@ -21,17 +21,17 @@ Para contabilizar correctamente el desempeño de cada miembro no es suficiente u
 | Alonso Díez, Jaime        |  12,3 |   22    | 148 |  12  |    0   |  2       |
 | Fuentes Goméz, Alejandro  |  11,3 |    3    |  23 |  2   |    0   |  0        |
 | Moreno Olmo, Miguel Ángel |  22,4 |   13    | 295 |  10  |    2   |  3        |
-| Muñoz Ramírez, Víctor     | 26,38 |   29    | 1842|  39  |    1   |  3        |
+| Muñoz Ramírez, Víctor     | 32,38 |   29    | 1842|  94  |    1   |  3        |
 | Reina Gutiérrez, Enrique  | 40,35 |   129   |17779|   3  |   10   |  3        |
-| **TOTAL**                 |112,73 |   196   |20087|  66  |   13   |  11       |
+| **TOTAL**                 |112,73 |   196   |20087| 121  |   13   |  11       |
 
 ##### Indicadores por parejas					
 
 | ID Pareja        | Commits | LoC | Test |
 |:--------------------------|:------|:--------|:----|
 | Pareja 1      |   38    | 466   |  24  |
-| Pareja 2      |   158   | 19621 |  42  |
-| **TOTAL**     |   196   | 20087 |  66  |
+| Pareja 2      |   164   | 19621 |  97  |
+| **TOTAL**     |   196   | 20087 | 121  |
 
 ##### Indicadores individuales tras procesado				
 
@@ -40,9 +40,9 @@ Para contabilizar correctamente el desempeño de cada miembro no es suficiente u
 | Alonso Díez, Jaime        |  12,3 |   20    | 178 |  12  |    0   |  2       |
 | Fuentes Goméz, Alejandro  |  11,3 |   13    |  83 |  2   |    0   |  0        |
 | Moreno Olmo, Miguel Ángel |  22,4 |   20    | 295 |  10  |    2   |  3        |
-| Muñoz Ramírez, Víctor     | 26,38 |   38    | 1900|  39  |    1   |  3        |
-| Reina Gutiérrez, Enrique*  | 40,35 |   50   | 2100|   9**  |   10   |  3        |
-| **TOTAL**                 |112,73 |   141   | 4556|  63  |   13   |  11       |
+| Muñoz Ramírez, Víctor     | 32,38 |   38    | 1900|  94  |    1   |  3        |
+| Reina Gutiérrez, Enrique*  | 40,35 |   50   | 2100|   9**|   10   |  3        |
+| **TOTAL**                 |112,73 |   141   | 4556|  118 |   13   |  11       |
 
 *: Muchos commits son de una única linea modificando travis etc, aprox 67 commits útiles y LOC se aplica lo mismo mas reimport del proyecto entero, líneas útiles aprox. 2300
 
