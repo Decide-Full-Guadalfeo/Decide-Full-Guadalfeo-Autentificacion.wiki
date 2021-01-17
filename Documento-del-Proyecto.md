@@ -354,7 +354,7 @@ Para este tipo de despliegue deberemos entrar en la carpeta decide donde se encu
 ### Proceso de gestión de incidencias internas
 Las incidencias internas se deben crear cuando un miembro del equipo de desarrollo detecta una falla en una parte del proyecto en la que no ha participado perteneciente a su subsistema. Estas pasan por las siguientes etapas:
 1. El miembro que detecto la falla lo notifica al jefe de proyecto usando los medios de comunicación establecidos.
-2. El jefe de proyecto crea en el tablero Kanban del proyecto en la columna _Incidencias_ una tarjeta indicando en esta el título, una breve descripción, la prioridad y el tipo (este podrá ser _bugInterno_ o _despliegue_), además de asignarle el estado de _identificada_.
+2. El jefe de proyecto crea en el tablero Kanban del proyecto en la columna _Incidencias_ una tarjeta indicando en esta el título, una breve descripción, la prioridad y el tipo (este podrá ser _bug interno_ o _bug despliegue_), además de asignarle el estado de _identificada_.
 3. El jefe de proyecto crea en el repositorio de Drive la copia de la plantilla correspondiente para que sea rellenada.
 4. El miembro que detecto la falla rellena la parte a la descripción del problema y los detalles correspondientes a la identificación.
 5. El jefe de proyecto actualiza el estado de la incidencia a _resolviendo_ y asigna la resolución de esta siguiendo la siguiente estrategia:
@@ -369,7 +369,7 @@ Las incidencias internas se deben crear cuando un miembro del equipo de desarrol
 Las incidencias externas se deben crear cuando un miembro del equipo de desarrollo detecta una falla en una parte del proyecto en la que no ha participado perteneciente a otro subsistema o se notifica de una falla de nuestro subsistema que afecta a otro equipo.
 #### Recibidas
 Estas pasan por las siguientes etapas:
-1. El jefe de proyecto crea en el tablero Kanban del proyecto en la columna _Incidencias_ una tarjeta indicando en esta el título, una breve descripción, la prioridad y el tipo (este será _bugIntegración_), además de asignarle el estado de _identificada_.
+1. El jefe de proyecto crea en el tablero Kanban del proyecto en la columna _Incidencias_ una tarjeta indicando en esta el título, una breve descripción, la prioridad y el tipo (este será _bug integracion_), además de asignarle el estado de _identificada_.
 2. El jefe de proyecto crea en el repositorio de Drive la copia de la plantilla correspondiente y rellena la parte de la descripción del problema y los detalles correspondientes a la identificación.
 3. El jefe de proyecto actualiza el estado de la incidencia a _resolviendo_ y asigna la resolución de esta siguiendo la siguiente estrategia:
     * Si la incidencia tiene prioridad baja o media será resuelta por un miembro que haya participado en el desarrollo de esa parte del proyecto.
@@ -381,7 +381,7 @@ Estas pasan por las siguientes etapas:
 #### Identificadas
 Estas pasan por las siguientes etapas:
 1. El miembro que detecto la falla lo notifica al jefe de proyecto usando los medios de comunicación establecidos.
-2. El jefe de proyecto crea en el tablero Kanban del proyecto en la columna _Incidencias_ una tarjeta indicando en esta el título, una breve descripción, la prioridad y el tipo (este será _bugIntegración_), además de asignarle el estado de _identificada_.
+2. El jefe de proyecto crea en el tablero Kanban del proyecto en la columna _Incidencias_ una tarjeta indicando en esta el título, una breve descripción, la prioridad y el tipo (este será _bug integracion_), además de asignarle el estado de _identificada_.
 3. El jefe de proyecto crea en el repositorio de Drive la copia de la plantilla correspondiente para que sea rellenada.
 4. El miembro que detecto la falla rellena la parte a la descripción del problema y los detalles correspondientes a la identificación.
 5. El jefe de proyecto se comunica con el representante del subsistema relacionada y le notifica el problema.
@@ -401,9 +401,9 @@ Estas pasan por las siguientes etapas:
   * **Media:** La falla detectada es afecta al correcto funcionamiento de un subsistema.
   * **Alta:** La falla detectada es afecta al correcto funcionamiento de uno o más subsistemas o es crítica para la aplicación al completo.
 * **Tipo.** Este podrá tener los siguientes valores:
-  * **BugInterno:** Falla perteneciente a nuestro subsistema.
-  * **BugIntegración:** Falla perteneciente a nuestro subsistema que afecta a otro o de otro subsistema que afecta al nuestro.
-  * **Despliegue:** Falla perteneciente al despligue de la aplicación.
+  * **Bug-Interno:** Falla perteneciente a nuestro subsistema.
+  * **Bug-Integración:** Falla perteneciente a nuestro subsistema que afecta a otro o de otro subsistema que afecta al nuestro.
+  * **Bug-Despliegue:** Falla perteneciente al despligue de la aplicación.
 * **Solución:** Descripción detallada de la solución aplicada.
 * **Archivos nuevos:** Listado de nuevos archivos creados para la resolución de la incidencia, incluyendo una breve explicación de estos si se considera necesario.
 * **Archivos modificados:** Listado de archivos modificados para la resolución de la incidencia, incluyendo una breve explicación de estos si se considera necesario.
