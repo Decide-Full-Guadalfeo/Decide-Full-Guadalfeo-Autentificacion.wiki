@@ -660,7 +660,10 @@ Ahí finalizaría todo el proceso de introducir esta mejora.
 
 ## Conclusiones y trabajo futuro
 Tras todo el desarrollo del proyecto hemos alcanzado las siguientes conclusiones:
-* 
+* Organizar un proyecto en módulos permite que cada subsistema sea capaz de desarrollar adecuadamente sus tareas evitándose conflictos con el resto de subsistemas siempre y cuando se mantenga una comunicación continua. 
+* Es esencial requerir o realizar los cambios que nos pidan el resto de subsistemas con la mayor prontitud posible para evitar que los conflictos se acumulen y así no encontrarnos con situaciones en las que los subsistemas se encuentren en versiones incompatibles.
+* La integración continua nos permite automatizar una gran cantidad de tareas pudiendo tener siempre disponible una versión estable y probada del proyecto tanto en nuestro repositorio como desplegado. Esto nos ayuda a coordinarnos con el resto de subsistemas de nuestro proyecto y poder resolver adecuadamente sus requerimientos.
+* Configurar un entorno modular con máquinas virtuales o docker nos elimina una gran cantidad de dependencias ayudándonos así a poder trabajar en nuestro proyecto desde casi cualquier lugar o teniendo que realizar pocas modificaciones al sistema en el que nos encontremos.
 
 ### Mejoras para el futuro
 * Sistema de registro y login con captcha
