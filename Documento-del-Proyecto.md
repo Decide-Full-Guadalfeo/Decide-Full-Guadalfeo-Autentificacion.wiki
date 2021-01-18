@@ -48,7 +48,7 @@ Para contabilizar correctamente el desempeño de cada miembro no es suficiente u
 
 **: Revisión de tests que resultaron en elaborarlos de nuevo: 6 
 
-[Gráficos para la visualición de los indicadores](https://docs.google.com/spreadsheets/d/1JXXYqzapzyFg1S55-9tzZnEHkOyWAeXv2fh1bFamJ84/edit?usp=sharing)
+[Gráficos para la visualización de los indicadores](https://docs.google.com/spreadsheets/d/1JXXYqzapzyFg1S55-9tzZnEHkOyWAeXv2fh1bFamJ84/edit?usp=sharing)
 
 ## Integración con otros equipos
 * [Decide-Full-Guadalfeo-Cabina:](https://github.com/Decide-Full-Guadalfeo/Decide-Full-Guadalfeo-Cabina) Se incluyó el acceso a las vistas de votación desde la página principal tras logeo. Se añadieron dos metodos a la API del módulo para obtener un VotingUser a partir del token y para obtener el sexo de un VotingUser. Por último se añadió una visualización de las votaciones disponibles desde la página principal.
