@@ -1,5 +1,7 @@
 ## Resumen Ejecutivo
 
+El módulo presente, que se corresponde con la autenticación del sistema de votación "Decide", proporciona una vista principal que incluye un menú que permite el Login a través de diferentes tecnologías: Google, GitHub y LinkedIn; y Registro de un usuario. Además permite la funcionalidad de modificar el perfil del usuario y navegar a los diferentes módulos con los que se realizó la integración. Por último tenemos la funcionalida de completar el perfil de un usuario en caso que el Login sea a través de las tecnologías presentadas.
+
 ### Indicadores del proyecto
 
 #### Leyenda
