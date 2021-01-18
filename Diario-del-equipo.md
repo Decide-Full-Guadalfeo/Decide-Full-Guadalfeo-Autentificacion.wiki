@@ -51,6 +51,40 @@ Si quiere acceder a las actas de otra forma, están disponibles en la wiki en la
 * Asistentes: Jaime Alonso Diez, Alejandro Fuentes Gómez, Miguel Ángel Moreno Olmo, Víctor Muñoz Ramírez, Carlos Pardo Pastor y Enrique Reina Gutiérrez.
 * Acuerdos tomados:
     * Acuerdo 2020-02-01: Composición del subsistema de autentificación. El equipo de trabajo se reúne con el objetivo de definir detalladamente el contenido que debe poseer el subsistema. En primer lugar, el equipo elabora una lista con todas las ideas presentes. A continuación, se realiza un proceso de elección de las ideas presentes. Finalmente, se elabora un documento (Propuestas de incremento) donde se recoge todas las decisiones tomadas en base al contenido del subsistema.
-    
+
+***
+### ACTA 2020-03:
+
+* Asistentes: Jaime Alonso Diez, Alejandro Fuentes Gómez, Miguel Ángel Moreno Olmo, Víctor Muñoz Ramírez, Carlos Pardo Pastor y Enrique Reina Gutiérrez.
+* Acuerdos tomados:
+    * Acuerdo 2020-03-01: Se plantea el inicio del desarrollo de la aplicación. Además de hacer una primera división de las tareas el equipo se compromete a desarrollar los mock ups que se van a usar como plantilla para el estilo de las vistas.
+
+***
+### ACTA 2020-04:
+
+* Asistentes: Jaime Alonso Diez, Alejandro Fuentes Gómez, Miguel Ángel Moreno Olmo, Víctor Muñoz Ramírez, Carlos Pardo Pastor y Enrique Reina Gutiérrez.
+* Acuerdos tomados:
+    * Acuerdo 2020-04-01: Implementación y desarrollo de los mock ups en css. Se acuerda para la siguiente reunión tener planteado el Login y el Login con google para que se realice en cuanto se pueda.
+
+***
+### ACTA 2020-05:
+
+* Asistentes: Jaime Alonso Diez, Alejandro Fuentes Gómez, Miguel Ángel Moreno Olmo, Víctor Muñoz Ramírez, Carlos Pardo Pastor y Enrique Reina Gutiérrez.
+* Acuerdos tomados:
+    * Acuerdo 2020-05-01: El Login y Login con Google ya se ha definido y se ha encontrado un estrategia de desarrollo para poder implementar más Login con diferentes tecnologías. Se plantea la elección de GitHub y Linkedin como las otras dos opciones.
+
+***
+### ACTA 2021-01:
+
+* Asistentes: Jaime Alonso Diez, Alejandro Fuentes Gómez, Miguel Ángel Moreno Olmo, Víctor Muñoz Ramírez, Carlos Pardo Pastor y Enrique Reina Gutiérrez.
+* Acuerdos tomados:
+    * Acuerdo 2021-01-01: Se tiene implementado el Login con GitHub y Linkedin. Ademas se ha realizado como incremento extra la modificación de perfil de un usuario. Tener los tests realizados para la proxima reunión para poder realizar la integración final del proyecto.
+
+***
+### ACTA 2021-02:
+
+* Asistentes: Jaime Alonso Diez, Alejandro Fuentes Gómez, Miguel Ángel Moreno Olmo, Víctor Muñoz Ramírez, Carlos Pardo Pastor y Enrique Reina Gutiérrez.
+* Acuerdos tomados:
+    * Acuerdo 2021-02-01: Se comprueba que todos los tests funcionan correctamente y se procede a la inttegración continua con travisCi para el despliegue automático en Heroku.
 
 
