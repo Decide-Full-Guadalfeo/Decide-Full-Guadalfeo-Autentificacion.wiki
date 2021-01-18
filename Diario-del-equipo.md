@@ -24,6 +24,10 @@
 
 ## Actas de acuerdos de las reuniones en las que se tomaron decisiones importantes
 
+[Enlace a Actas en Drive](https://drive.google.com/drive/folders/1yPlmnkfuVGizh691JYS5nSJtWU1d2o99?usp=sharing)
+
+Si quiere acceder a las actas de otra forma, están disponibles en la wiki en la sección de actas en el PDF también.
+
 ### Formato:
 
 ### ACTA 202X-ID:
