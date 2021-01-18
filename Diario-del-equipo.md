@@ -14,13 +14,13 @@
 * Reina Gutiérrez, Enrique
 
 ## Resumen de total de reuniones empleadas en el equipo
-* Total de reuniones: TR
-* Total de reuniones presenciales: TRP
-* Total de reuniones virtuales: TRV
-* Total de tiempo empleado en reuniones presenciales: TTRP
-* Total de tiempo empleado en reuniones virtuales: TTRP
+* Total de reuniones: 8
+* Total de reuniones presenciales: 0
+* Total de reuniones virtuales: 8
+* Total de tiempo empleado en reuniones presenciales: 0 minutos
+* Total de tiempo empleado en reuniones virtuales: ~180 minutos
 
-[Google Doc Link](https://docs.google.com/spreadsheets/d/1tnu7rXgycbbQcv63NgrdtBT5Wb2T5IVyk3B8fLCgWsM/edit?usp=sharing)
+[Google Doc Link](https://docs.google.com/spreadsheets/d/1JXXYqzapzyFg1S55-9tzZnEHkOyWAeXv2fh1bFamJ84/edit?usp=sharing)
 
 ## Actas de acuerdos de las reuniones en las que se tomaron decisiones importantes
 
